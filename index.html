@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body{
+                text-align: center;
+                background: radial-gradient(pink,rgb(255, 0, 217));
+            }
+            h1{
+                z-index: 1;
+                color: white;
+                font-size: 8vw;
+                text-shadow:0 0 20px black;
+                animation: slideDown 3s ease;
+            }
+            p{
+                color: black;
+                font-size: 6vw;
+                text-shadow:0 0 20px white ;
+                animation: slideDown 4s ease;
+            }
+            img{
+                width: 700px;
+                border-radius: 20px;
+                animation: slideDown 5s ease;
+            }
+            button{
+                background: orange;
+                color: white;
+                padding:12px 25px;
+                border: 1px solid black;
+                border-radius: 20px;
+                font-size: 7vw;
+                cursor: pointer;
+                animation: slideDown 5s ease;
+            }
+            #lc,
+            #rc{
+                position: fixed;
+                top: 0%;
+                width: 50%;
+                height: 100%;
+                background:
+                repeating-linear-gradient(
+                    90deg,
+                    darkred 0px,
+                    darkred 10px,
+                    red 10px,
+                    red 20px
+                );
+                z-index: 1000;
+                transition: 4s;
+            }
+            #lc{
+                left: 0;
+            }
+            #rc{
+                right: 0;
+            }
+            @keyframes slideDown{
+                from{
+                    opacity:0;
+                    transform:translateY(-100px);
+                }
+                to{
+                    opacity:1;
+                    transform:translateY(0);
+                }
+            }
+            @keyframes float{
+                0%{transform:translateY(0);}
+                50%{transform:translateY(-15px);}
+                100%{transform:translateY(0);}
+            }
+            @keyframes appear{
+                from{opacity:0;}
+                to{opacity:1;}
+            }
+            @keyframes wave{
+                0%,100%{
+                    transform:translateY(0);
+                }
+                50%{
+                    transform:translateY(-20px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="lc"></div>
+        <div id="rc"></div>
+        <h1 id="title">HAPPY BIRTHDAY !</h1>
+        <p><b>Happy birthday to my favorite person!</b></p>
+        <img src="tenor1.png">
+        <br><br>
+        <img src="tenor2.png">
+        <br><br>
+        <button
+        onclick="window.location.href='page2.html'">
+        NEXT
+        </button>
+        <script>
+            window.onload=function(){
+                document.getElementById("lc").style.left="-50%";
+                document.getElementById("rc").style.right="-50%";
+            }
+            let title=document.getElementById("title");
+            let letter=title.innerText.split("");
+            title.innerHTML="";
+            letter.forEach((letter,index)=>{
+                let span=document.createElement("span");
+                span.innerHTML=(letter==" ")?"&nbsp;":letter;
+                span.style.display="inline-block";
+                span.style.animation='wave 1s infinite';
+                span.style.animationDelay=`${index*0.1}s`;
+                title.appendChild(span);
+            });
+        </script>
+    </body>
+</html>

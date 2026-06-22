@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        body{
+                text-align: center;
+                background: radial-gradient(pink,rgb(255, 0, 217));
+            }
+            h1{
+                z-index: 1;
+                color: white;
+                font-size: 8vw;
+                text-shadow:0 0 20px black;
+                animation: slideDown 3s ease;
+            }
+            p{
+                color: black;
+                font-size: 6vw;
+                text-shadow:0 0 20px white ;
+                animation: slideDown 4s ease;
+            }
+            button{
+                background: orange;
+                color: white;
+                padding:12px 25px;
+                border: 1px solid black;
+                border-radius: 20px;
+                font-size: 7vw;
+                cursor: pointer;
+                animation: slideDown 5s ease;
+                margin: 20px;
+            }
+            #noBtn{
+                position: absolute;
+                padding: 12px 25px;
+            }
+    </style>
+    <body>
+        <h1>DID YOU LIKE IT ?</h1>
+        <p><b>JUST  TRY  TO  CLICK  "NO"</b></p>
+        <img src="gif2.gif">
+        <br><br>
+        <button
+        onclick="window.location.href='page4.html'">
+        YES
+        </button>
+        <button id="noBtn">
+        NO
+        </button>
+        <script>
+            let noBtn=document.getElementById("noBtn");
+            function moveButton(){
+                let x= Math.random()*(window.innerWidth - 120);
+                let y= Math.random()*(window.innerHeight - 60);
+                noBtn.style.left = x + "px";
+                noBtn.style.top = y + "px";
+            }
+            noBtn.addEventListener("touchstart",function(e){
+                e.preventDefault();
+                moveButton();
+            });
+        </script>
+    </body>
+</html>

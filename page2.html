@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body{
+                text-align: center;
+                background: radial-gradient(rgb(56, 255, 1),rgb(255, 0, 174));
+            }
+            h1{
+                color: aqua;
+                font-size: 8.5vw;
+                text-shadow: black;
+                animation: slideDown 3s ease;
+            }
+            img{
+                width: 700px;
+                border-radius: 20px;
+                animation: slideDown 4s ease;
+            }
+            button{
+                background: orange;
+                color: white;
+                padding:20px 40px;
+                border: 1px solid black;
+                border-radius: 20px;
+                font-size: 7vw;
+                cursor: pointer;
+                animation: slideDown 5s ease;
+            }
+            @keyframes slideDown{
+                from{
+                    opacity:0;
+                    transform:translateY(-100px);
+                }
+                to{
+                    opacity:1;
+                    transform:translateY(0);
+                }
+            }
+            @keyframes float{
+                0%{transform:translateY(0);}
+                50%{transform:translateY(-15px);}
+                100%{transform:translateY(0);}
+            }
+            @keyframes appear{
+                from{opacity:0;}
+                to{opacity:1;}
+            }
+            @keyframes wave{
+                0%,100%{
+                    transform:translateY(0);
+                }
+                50%{
+                    transform:translateY(-20px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <h1 id="title">HAPPIEST BIRTHDAY TO YOU EVER !</h1>
+        <img src="gif1.gif">
+        <br><br>
+        <button
+        onclick="window.location.href='page3.html'">
+        NEXT
+        </button>
+        <script>
+            let title=document.getElementById("title");
+            let letter=title.innerText.split("");
+            title.innerHTML="";
+            letter.forEach((letter,index)=>{
+                let span=document.createElement("span");
+                span.innerHTML=(letter==" ")?"&nbsp;":letter;
+                span.style.display="inline-block";
+                span.style.animation='wave 1s infinite';
+                span.style.animationDelay=`${index*0.1}s`;
+                title.appendChild(span);
+            });
+        </script>
+    </body>
+</html>
